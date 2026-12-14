@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personal CV website of Qian Sun, Master of Information Studies student at McGill University with a background in computer programming, network administration, and law.">
+  <title>Qian Sun | Information Studies &amp; Technology</title>
+
+  <!-- Favicon: initials wordmark from the Stage 1 design plan -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- All styling lives in one external stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+  <!-- Accessibility: lets keyboard users jump past the navigation -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ==== Header Start ==== -->
+  <!-- Sticky header. The nav links are in-page anchors, one for each section below. -->
+  <header class="site-header">
+    <div class="shell nav-wrap">
+      <a class="wordmark" href="#hero" aria-label="Qian Sun, back to the top of the page">
+        <span class="mark">QS<span class="dot">.</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <!-- ==== Header End ==== -->
+
+  <main id="main" tabindex="-1">
+
+    <!-- ==== Section 1: Hero Start ==== -->
+    <!-- The only <h1> on the page. Two buttons link to the Projects and Contact sections. -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="shell">
+        <div class="hero-copy">
+          <h1 id="hero-title">Qian <span>Sun</span></h1>
+          <p class="hero-role">Master of Information Studies student at McGill University</p>
+          <p class="hero-lede">
+            I&rsquo;m interested in how libraries and archives organize digital materials and help people find them.
+          </p>
+          <div class="actions">
+            <a class="button button-dark" href="#projects">View projects <span aria-hidden="true">&rarr;</span></a>
+            <a class="button button-light" href="#contact">Contact</a>
+          </div>
+        </div>
+      </div>
+      <label class="motion-control">
+        <input type="checkbox">
+        Pause background animation
+      </label>
+      <!-- Decorative layers stay outside the reading and keyboard navigation order. -->
+      <div class="hero-pattern" aria-hidden="true">
+        <span class="motion-shape petal petal-upper"></span>
+        <span class="motion-shape petal petal-lower"></span>
+        <span class="motion-shape petal-outline"></span>
+      </div>
+    </section>
+    <!-- ==== Section 1: Hero End ==== -->
+
+
+    <!-- ==== Section 2: About Start ==== -->
+    <section class="section section-soft" id="about" aria-labelledby="about-title">
+      <div class="shell section-grid">
+
+        <h2 id="about-title">About me</h2>
+
+        <div class="section-body">
+          <div class="about-layout">
+            <div class="about-text">
+              <p>
+                Before starting my degree at McGill, I studied law, computer programming, and network administration.
+                In IT support, I set up equipment for new hires and documented how support requests were resolved.
+              </p>
+              <p>
+                My coursework has included auditing the content of a university program website and
+                digitizing a vinyl record. I&rsquo;m especially interested in how descriptions and metadata
+                help people find and use digital collections.
+              </p>
+            </div>
+
+            <figure class="about-avatar">
+              <img src="images/illustrated-avatar.png"
+                   alt="Illustrated character wearing glasses and a blue shirt, holding a folder"
+                   width="217" height="262" loading="lazy">
+              <figcaption>Illustrated avatar</figcaption>
+            </figure>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <!-- ==== Section 2: About End ==== -->
+
+
+    <!-- ==== Section 3: Experience Start ==== -->
+    <!-- Timeline: each role is an <article> with a date column and a list of achievements. -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="shell">
+
+        <div class="section-top">
+          <h2 id="experience-title">Work experience</h2>
+        </div>
+
+        <div class="timeline">
+
+          <article class="timeline-item">
+            <div class="timeline-date">Aug &ndash; Dec 2023</div>
+            <div>
+              <h3>Junior Helpdesk Specialist</h3>
+              <p class="muted">ICNT Logistics Inc.</p>
+              <ul>
+                <li>Coordinated IT setup for new hires, including hardware, software, and access rights.</li>
+                <li>Maintained accurate service-desk records and internal/end-user documentation for support requests and resolutions.</li>
+                <li>Provided remote and on-site technical support and installed/configured hardware and software.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-date">Apr &ndash; Jul 2023</div>
+            <div>
+              <h3>Integration Technician Intern</h3>
+              <p class="muted">Insight Canada</p>
+              <ul>
+                <li>Configured and imaged desktops, laptops, servers, tablets, and network devices across Windows, macOS, and Linux environments.</li>
+                <li>Performed asset tagging, device configuration, domain joins, VPN/VLAN setup, and troubleshooting.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-date">2003 &ndash; 2010</div>
+            <div>
+              <h3>Legal Adviser and Marketing Manager</h3>
+              <p class="muted">Lanfeng Advertising &amp; Planning (Wuhan) Co., Ltd.</p>
+              <ul>
+                <li>Conducted research, coordinated across departments, and prepared and negotiated commercial service contracts.</li>
+                <li>Collected and analyzed market information to support planning and business decisions.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-date">1999 &ndash; 2002</div>
+            <div>
+              <h3>Technical Assistant</h3>
+              <p class="muted">Lanfeng Advertising &amp; Planning (Wuhan) Co., Ltd.</p>
+              <ul>
+                <li>Supported office administration, document filing, internal coordination, and collection of market information.</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+    <!-- ==== Section 3: Experience End ==== -->
+
+
+    <!-- ==== Section 4: Education Start ==== -->
+    <!-- Education rows. The McGill row uses the native <details>/<summary> element
+         as an accordion, so no JavaScript is needed. -->
+    <section class="section section-blush" id="education" aria-labelledby="education-title">
+      <div class="shell section-top">
+        <h2 id="education-title">Education</h2>
+      </div>
+
+      <div class="shell education-list">
+
+        <article class="edu-row">
+          <div>
+            <h3>McGill University</h3>
+            <p>Master of Information Studies (MISt)</p>
+          </div>
+          <div class="edu-side">
+            <span class="edu-years">2025 &ndash; Present</span>
+            <details>
+              <summary>Relevant coursework <span aria-hidden="true">+</span></summary>
+              <ul>
+                <li>Organization of Information</li>
+                <li>Information Behaviour and Resources</li>
+                <li>Digital Media</li>
+                <li>Information Architecture</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+
+        <article class="edu-row">
+          <div>
+            <h3>Algonquin College</h3>
+            <p>Computer Programming Diploma</p>
+          </div>
+          <div class="edu-side"><span class="edu-years">2024 &ndash; 2025</span></div>
+        </article>
+
+        <article class="edu-row">
+          <div>
+            <h3>John Abbott College</h3>
+            <p>AEC, Network Administration</p>
+          </div>
+          <div class="edu-side"><span class="edu-years">2022 &ndash; 2023</span></div>
+        </article>
+
+        <article class="edu-row">
+          <div>
+            <h3>Wuhan University</h3>
+            <p>Juris Master</p>
+          </div>
+          <div class="edu-side"><span class="edu-years">2003 &ndash; 2005</span></div>
+        </article>
+
+        <article class="edu-row">
+          <div>
+            <h3>Zhongnan University of Economics and Law</h3>
+            <p>Bachelor&rsquo;s Degree, Legal English</p>
+          </div>
+          <div class="edu-side"><span class="edu-years">1995 &ndash; 1999</span></div>
+        </article>
+
+      </div>
+    </section>
+    <!-- ==== Section 4: Education End ==== -->
+
+
+    <!-- ==== Section 5: Skills Start ==== -->
+    <!-- Each skill group is a <ul>; the CSS turns the list items into rounded tags. -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="shell">
+
+        <div class="section-top">
+          <h2 id="skills-title">Skills</h2>
+        </div>
+
+        <div class="skills-grid">
+
+          <div class="skill-panel">
+            <h3>Information &amp; Research</h3>
+            <ul class="tags">
+              <li>Database searching</li>
+              <li>Information organization</li>
+              <li>Documentation</li>
+              <li>Literature and grey-literature research</li>
+              <li>Digital media workflows</li>
+            </ul>
+          </div>
+
+          <div class="skill-panel">
+            <h3>Data &amp; Systems</h3>
+            <ul class="tags">
+              <li>SQL</li>
+              <li>Oracle</li>
+              <li>MySQL</li>
+              <li>Power BI</li>
+              <li>Data analysis</li>
+              <li>Data migration concepts</li>
+              <li>Windows / Linux</li>
+            </ul>
+          </div>
+
+          <div class="skill-panel">
+            <h3>Digital Tools</h3>
+            <ul class="tags">
+              <li>WordPress</li>
+              <li>Git / GitHub</li>
+              <li>HTML / CSS</li>
+              <li>Audacity</li>
+              <li>GIMP</li>
+              <li>Microsoft Office</li>
+            </ul>
+          </div>
+
+          <div class="skill-panel">
+            <h3>Technical Support</h3>
+            <ul class="tags">
+              <li>Hardware/software setup</li>
+              <li>Asset tracking</li>
+              <li>Troubleshooting</li>
+              <li>Service-desk documentation</li>
+            </ul>
+          </div>
+
+          <!-- Languages: a description list (term + level) -->
+          <div class="skill-panel skill-panel-wide">
+            <h3>Languages</h3>
+            <dl class="languages">
+              <div><dt>Mandarin</dt><dd>Native</dd></div>
+              <div><dt>English</dt><dd>Working proficiency</dd></div>
+              <div><dt>French</dt><dd>Intermediate</dd></div>
+            </dl>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- ==== Section 5: Skills End ==== -->
+
+
+    <!-- ==== Section 6: Projects Start ==== -->
+    <!-- Each project card has a short description and an expandable methods panel. -->
+    <section class="section section-blush" id="projects" aria-labelledby="projects-title">
+      <div class="shell">
+
+        <div class="section-top">
+          <h2 id="projects-title">Selected coursework</h2>
+        </div>
+
+        <div class="project-grid">
+
+          <!-- Project 1: AI agent evaluation -->
+          <article class="project-card">
+            <div class="project-content">
+              <p class="item-kicker">INFS 692 &middot; Group project &middot; 2026</p>
+              <h3>AI Shopping Assistant Evaluation</h3>
+              <p>
+                Our group tested a shopping agent on three cases using Martlet. In the over-budget case,
+                it added neither item. I checked afterward that the cart was empty.
+              </p>
+              <details>
+                <summary>Approach and tools <span aria-hidden="true">+</span></summary>
+                <p>Martlet&rsquo;s virtual desktop and browser, activity logs, screenshots, and manual cart verification.</p>
+              </details>
+            </div>
+          </article>
+
+          <!-- Project 2: information architecture -->
+          <article class="project-card">
+            <div class="project-content">
+              <p class="item-kicker">INFS 625 &middot; Group project &middot; 2026</p>
+              <h3>UCLA MLIS Website Redesign</h3>
+              <p>
+                Our group compared three university websites and proposed changes to the navigation,
+                labels, and search on UCLA&rsquo;s MLIS program site.
+              </p>
+              <details>
+                <summary>Approach and tools <span aria-hidden="true">+</span></summary>
+                <p>Content audit, search benchmarking, content modelling, sitemap, and wireframes.</p>
+              </details>
+            </div>
+          </article>
+
+          <!-- Project 3: digital media -->
+          <article class="project-card">
+            <div class="project-content">
+              <p class="item-kicker">INFS 633 &middot; Course project &middot; 2026</p>
+              <h3>LP Digitization &amp; Preservation</h3>
+              <p>I transferred a vinyl record to digital audio, organized the audio files, and documented their metadata.</p>
+              <details>
+                <summary>Approach and tools <span aria-hidden="true">+</span></summary>
+                <p>Audacity, file naming, metadata review, and digital preservation concepts.</p>
+              </details>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+    <!-- ==== Section 6: Projects End ==== -->
+
+
+    <!-- ==== Section 7: Contact Start ==== -->
+    <!-- Email and LinkedIn links, plus the downloadable PDF CV. -->
+    <section class="section section-contact" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact-grid">
+
+        <h2 id="contact-title">Contact</h2>
+
+        <div class="contact-panel">
+          <ul class="contact-links">
+            <li>
+              <span class="contact-label">Email</span>
+              <a href="mailto:qian.sun6@mail.mcgill.ca">qian.sun6@mail.mcgill.ca</a>
+            </li>
+            <li>
+              <span class="contact-label">LinkedIn</span>
+              <a href="https://www.linkedin.com/in/qsunmtl/" target="_blank" rel="noopener noreferrer">linkedin.com/in/qsunmtl<span class="visually-hidden"> (opens in a new tab)</span></a>
+            </li>
+          </ul>
+
+          <a class="button button-dark download-button" href="docs/Qian_Sun_CV.pdf" download="Qian_Sun_CV.pdf">
+            Download CV (PDF, 2 pages) <span aria-hidden="true">&darr;</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+    <!-- ==== Section 7: Contact End ==== -->
+
+  </main>
+
+  <!-- ==== Footer Start ==== -->
+  <footer class="footer">
+    <div class="shell footer-wrap">
+      <p>&copy; 2026 Qian Sun</p>
+      <a href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+  <!-- ==== Footer End ==== -->
+</body>
+</html>

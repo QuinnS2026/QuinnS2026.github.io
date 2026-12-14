@@ -1,0 +1,898 @@
+/* ==========================================================================
+   Qian Sun | Personal CV Website
+   INFS 634 Final Project Stage 2
+
+   CONTENTS
+   1. Design tokens (colours, fonts, type scale)
+   2. Base styles and accessibility helpers
+   3. Layout helpers
+   4. Header and navigation
+   5. Buttons
+   6. Hero
+   7. Shared section styles
+   8. About
+   9. Experience (timeline)
+   10. Education
+   11. Skills
+   12. Projects
+   13. Contact
+   14. Footer
+   15. Responsive rules
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. DESIGN TOKENS
+   A dusty rose palette with dark plum text on pale pink surfaces.
+   ========================================================================== */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage-grotesque.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dm-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  /* Colours */
+  --plum: #502A3D;          /* headings, navigation, primary buttons */
+  --plum-deep: #3F2032;     /* primary button hover */
+  --rose-accent: #B96F8B;   /* decorative borders and accents */
+  --berry: #853B59;         /* text accents and keyboard focus */
+  --text: #412D37;          /* body text */
+  --muted: #674B59;         /* secondary text */
+  --paper: #FFFFFF;
+  --page: #FFF7FA;
+  --blush-light: #FFF0F5;
+  --blush: #FBE7EF;
+  --blush-footer: #F5DFE8;
+  --line: #EBD2DC;
+
+  /* Fonts */
+  --font-heading: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+
+  /* Type scale: Major Third (1.250), base 16 px */
+  --step-0: 1rem;           /* 16 px  body */
+  --step-1: 1.25rem;        /* 20 px  card headings */
+  --step-2: 1.563rem;       /* 25 px */
+  --step-3: 1.953rem;       /* 31 px */
+  --step-4: 2.441rem;       /* 39 px  section headings */
+  --step-5: 3.052rem;       /* 49 px  page heading */
+
+  /* Shape and spacing */
+  --radius: 16px;
+  --shell-width: 1120px;
+}
+
+
+/* ==========================================================================
+   2. BASE STYLES AND ACCESSIBILITY HELPERS
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;   /* keeps headings visible below the sticky header */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--page);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 650;
+  line-height: 1.15;
+  color: var(--plum);
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, var(--step-4));
+  letter-spacing: -0.035em;
+}
+
+h3 {
+  font-size: var(--step-1);
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+a {
+  color: inherit;
+}
+
+/* Clear focus outline for keyboard users */
+a:focus-visible,
+summary:focus-visible,
+.button:focus-visible {
+  outline: 3px solid var(--berry);
+  outline-offset: 3px;
+}
+
+/* "Skip to content" link: hidden until it receives keyboard focus */
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  color: var(--paper);
+  background: var(--plum);
+  border-radius: 8px;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* <main> receives focus after the skip link is used (tabindex="-1").
+   It is not interactive, so no outline is drawn around the whole page. */
+main:focus {
+  outline: none;
+}
+
+/* Text for screen readers only */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+
+/* ==========================================================================
+   3. LAYOUT HELPERS
+   ========================================================================== */
+.shell {
+  width: min(var(--shell-width), calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.section {
+  padding: 88px 0;
+}
+
+.section-soft { background: var(--blush-light); }
+.section-blush { background: var(--blush); }
+
+
+/* ==========================================================================
+   4. HEADER AND NAVIGATION
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--page);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 72px;
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.mark {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--plum);
+}
+
+.mark .dot {
+  color: var(--rose-accent);
+}
+
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.nav a {
+  padding: 8px 14px;
+  font-size: 0.9375rem;      /* 15 px */
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--plum);
+  border-radius: 999px;
+}
+
+.nav a:hover {
+  background: var(--blush);
+}
+
+
+/* ==========================================================================
+   5. BUTTONS
+   ========================================================================== */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 32px 0 28px;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 24px;
+  font-size: 0.9375rem;      /* 15 px */
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 6px;
+  border: 2px solid var(--plum);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button-dark {
+  color: var(--paper);
+  background: var(--plum);
+}
+
+.button-dark:hover {
+  background: var(--plum-deep);
+}
+
+.button-light {
+  color: var(--plum);
+  background: var(--paper);
+}
+
+.button-light:hover {
+  background: var(--blush);
+}
+
+
+/* ==========================================================================
+   6. HERO
+   ========================================================================== */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: 29rem;
+  overflow: hidden;
+  padding: 72px 0 94px;
+  background: linear-gradient(110deg, var(--page) 24%, var(--blush) 100%);
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-copy {
+  max-width: 40rem;
+}
+
+.hero h1 {
+  font-size: clamp(3.15rem, 7vw, 5.6rem);
+  font-weight: 740;
+  line-height: .98;
+  letter-spacing: -0.055em;
+}
+
+.hero h1 span {
+  color: var(--berry);
+}
+
+.hero-role {
+  margin: 16px 0 0;
+  font-size: clamp(1rem, 2vw, 1.1875rem);
+  font-weight: 600;
+  color: var(--berry);
+}
+
+.hero-lede {
+  max-width: 32rem;
+  margin: 16px 0 0;
+  font-size: 1.125rem;
+  color: var(--muted);
+}
+
+.hero .actions {
+  margin-bottom: 0;
+}
+
+/* The soft pink shapes move behind the text. The checkbox pauses each shape. */
+.hero-pattern {
+  position: absolute;
+  z-index: -1;
+  inset: 0 -3% 0 41%;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #000 36%);
+}
+
+.motion-shape {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1.35;
+  border-radius: 57% 43% 60% 40% / 49% 62% 38% 51%;
+  animation: petal-drift var(--drift-duration) ease-in-out infinite alternate;
+}
+
+.petal-upper {
+  width: clamp(18rem, 38vw, 35rem);
+  top: 8%;
+  right: 8%;
+  background: #EEABC3B3;
+  --drift-duration: 8s;
+  --drift-from: translate(4%, 1%) rotate(-21deg);
+  --drift-to: translate(-12%, 16%) rotate(-5deg);
+}
+
+.petal-lower {
+  width: clamp(15rem, 32vw, 29rem);
+  top: 35%;
+  right: 22%;
+  background: #D391B075;
+  --drift-duration: 11s;
+  --drift-from: translate(-6%, -4%) rotate(-29deg);
+  --drift-to: translate(14%, -18%) rotate(-45deg);
+}
+
+.petal-outline {
+  width: clamp(18rem, 37vw, 32rem);
+  top: 18%;
+  right: 11%;
+  border: 1px solid #B67893B3;
+  --drift-duration: 10s;
+  --drift-from: translate(8%, 6%) rotate(-32deg);
+  --drift-to: translate(-8%, -10%) rotate(-15deg);
+}
+
+@keyframes petal-drift {
+  from {
+    transform: var(--drift-from);
+  }
+
+  to {
+    transform: var(--drift-to);
+  }
+}
+
+.motion-control {
+  position: absolute;
+  right: max(20px, (100% - var(--shell-width)) / 2);
+  bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  background: var(--page);
+  font-size: .875rem;
+  cursor: pointer;
+}
+
+.motion-control input {
+  margin: 0;
+  width: 1em;
+  height: 1em;
+  accent-color: var(--berry);
+}
+
+.motion-control:has(input:focus-visible) {
+  outline: 3px solid var(--berry);
+  outline-offset: 3px;
+}
+
+.motion-control:has(input:checked) ~ .hero-pattern .motion-shape {
+  animation-play-state: paused;
+}
+
+
+/* ==========================================================================
+   7. SHARED SECTION STYLES
+   ========================================================================== */
+
+.section-top {
+  margin-bottom: 48px;
+}
+
+
+/* ==========================================================================
+   8. ABOUT
+   ========================================================================== */
+.section-grid {
+  display: grid;
+  grid-template-columns: minmax(12rem, .48fr) minmax(0, 1.52fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 10rem;
+  gap: 40px;
+  align-items: start;
+}
+
+.about-text {
+  max-width: 36rem;
+}
+
+.about-text p:last-child {
+  margin-bottom: 0;
+}
+
+.about-avatar {
+  margin: 0;
+  text-align: center;
+}
+
+.about-avatar img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Crop the dark top edge of the supplied image. */
+  aspect-ratio: 217 / 260;
+  object-fit: cover;
+  object-position: center bottom;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.about-avatar figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+
+/* ==========================================================================
+   9. EXPERIENCE (TIMELINE)
+   ========================================================================== */
+.timeline {
+  border-left: 3px solid var(--rose-accent);
+  margin-left: 6px;
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 24px;
+  padding: 0 0 40px 32px;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* Round marker on the timeline line */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: -11px;
+  width: 19px;
+  height: 19px;
+  background: var(--paper);
+  border: 4px solid var(--plum);
+  border-radius: 50%;
+}
+
+.timeline-date {
+  padding-top: 2px;
+  font-size: 0.9375rem;      /* 15 px */
+  font-weight: 600;
+  color: var(--berry);
+}
+
+.timeline-item h3 {
+  margin-bottom: 4px;
+}
+
+.timeline-item .muted {
+  margin-bottom: 12px;
+}
+
+.timeline-item li + li {
+  margin-top: 6px;
+}
+
+
+/* ==========================================================================
+   10. EDUCATION
+   ========================================================================== */
+.education-list {
+  display: grid;
+  gap: 16px;
+}
+
+.edu-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  padding: 24px 28px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.edu-row p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.edu-side {
+  text-align: right;
+}
+
+.edu-years {
+  font-size: 0.9375rem;      /* 15 px */
+  font-weight: 600;
+  color: var(--berry);
+}
+
+.edu-side details {
+  margin-top: 12px;
+  text-align: left;
+}
+
+/* Accordion (<details>) shared by Education and Projects */
+details {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+summary {
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  font-size: 0.9375rem;      /* 15 px */
+  font-weight: 600;
+  color: var(--plum);
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] summary span {
+  transform: rotate(45deg);  /* the + becomes an x when open */
+}
+
+details ul,
+details p {
+  margin-top: 12px;
+}
+
+
+/* ==========================================================================
+   11. SKILLS
+   ========================================================================== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.skill-panel {
+  padding: 28px;
+  background: var(--blush-light);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.skill-panel-wide {
+  grid-column: 1 / -1;
+}
+
+
+.skill-panel h3 {
+  margin-bottom: 16px;
+}
+
+/* The list becomes a row of rounded tags */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 6px 14px;
+  font-size: 0.875rem;       /* 14 px */
+  font-weight: 500;
+  color: var(--plum);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin: 0;
+}
+
+.languages dt {
+  font-size: 0.9375rem;      /* 15 px */
+  font-weight: 700;
+  color: var(--plum);
+}
+
+.languages dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+
+/* ==========================================================================
+   12. PROJECTS
+   ========================================================================== */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.project-card {
+  color: var(--text);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--rose-accent);
+  border-radius: 8px;
+}
+
+.project-card h3 {
+  color: var(--plum);
+  margin-bottom: 12px;
+  line-height: 1.25;
+}
+
+.project-content {
+  padding: 24px;
+}
+
+.item-kicker {
+  margin-bottom: 8px;
+  font-size: 0.875rem;       /* 14 px */
+  font-weight: 700;
+  color: var(--berry);
+}
+
+/* ==========================================================================
+   13. CONTACT
+   ========================================================================== */
+.section-contact {
+  background: var(--blush-light);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.contact-panel {
+  padding: 32px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+
+.contact-links {
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-links li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-label {
+  font-size: 0.875rem;       /* 14 px */
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contact-links a {
+  font-weight: 600;
+  color: var(--plum);
+}
+
+.download-button {
+  width: 100%;
+  text-align: center;
+}
+
+
+/* ==========================================================================
+   14. FOOTER
+   ========================================================================== */
+.footer {
+  padding: 28px 0;
+  color: var(--text);
+  background: var(--blush-footer);
+}
+
+.footer-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.875rem;       /* 14 px */
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer a {
+  font-weight: 600;
+  color: var(--plum);
+}
+
+
+/* ==========================================================================
+   15. RESPONSIVE RULES
+   Tablet (900 px and below) and phone (640 px and below)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .section-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 26rem;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 0;
+  }
+
+  .nav {
+    gap: 2px;
+  }
+
+  .nav a {
+    padding: 6px 10px;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero {
+    min-height: 24rem;
+    padding: 56px 0 86px;
+  }
+
+  .hero-pattern {
+    inset: 0 -43% -22% 29%;
+    opacity: .62;
+    mask-image: linear-gradient(125deg, transparent 12%, #000 78%);
+  }
+
+  .about-avatar {
+    width: 10rem;
+  }
+
+  .contact-panel {
+    padding: 22px;
+    overflow-wrap: anywhere;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .edu-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .edu-side {
+    text-align: left;
+  }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .motion-control {
+    display: none;
+  }
+
+  .motion-shape {
+    animation: none;
+    transform: var(--drift-from);
+  }
+
+  .button {
+    transition: none;
+  }
+
+  .button:hover {
+    transform: none;
+  }
+}
